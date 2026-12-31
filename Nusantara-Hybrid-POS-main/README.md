@@ -1,0 +1,35 @@
+# Nusantara Hybrid POS
+
+*AI-Powered, Blackout-Resilient 5-Role Point of Sale & Kitchen Ecosystem for F&B SMEs*  
+Built for the **#BuildHybridAI 2026** Hackathon
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Firebase AI Logic](https://img.shields.io/badge/Firebase_AI_Logic-Gemini_Nano_%2B_Cloud-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/docs/ai-logic)
+[![Platform](https://img.shields.io/badge/Platform-Android_%7C_Web-15803D)](#)
+
+> **Direct Android APK Download (Latest `v1.0.1`):** [Download `app-release.apk` (`v1.0.1`)](https://github.com/miyatyy/Nusantara-Hybrid-POS/releases/download/v1.0.1/app-release.apk)
+
+---
+
+## 1. Overview & Value Proposition
+
+Food & Beverage (F&B) SMEs often suffer from unstable internet, power blackouts, missed kitchen tickets, and manual customer queue callouts. **Nusantara Hybrid POS** solves this by uniting **5 operational roles** inside a single Flutter & Firebase application that operates seamlessly **online, over a direct mobile hotspot / local peer-to-peer network during internet blackouts, and completely offline**:
+
+1. **Cashier (POS Master)** — AI natural-language/voice ordering, real-time BOM stock checks, Cash & Midtrans QRIS/Card checkout, Z-Report shift handover, and embedded Local Master Server.
+2. **Kitchen Kanban (KDS)** — Real-time order pipeline (`Preparing` → `Cooking` → `Ready for Pickup` → `Completed`), single-print Kitchen Order Ticket (KOT) deduplication, and automated customer pickup alerts.
+3. **Queue Display (TV)** — Dual-column customer waiting board (`Preparing` & `Ready for Pickup`) with **2x English Text-to-Speech (TTS)** voice announcements and responsive phone/tablet layouts.
+4. **Customer Portal & Live Order Tracker** — Token-isolated real-time order progress tracker with live countdown ETA, kitchen stage stepper, and audible pickup chimes.
+5. **Auto-Print & Hardware Hub** — Direct **Bluetooth Classic SPP ESC/POS thermal printing (58mm & 80mm)** for receipts & Z-Reports even while offline, plus **local subnet (`Port 9100`)** auto-discovery for kitchen printers.
+
+---
+
+## 2. How Firebase AI Logic & Hybrid AI Are Used
+
+Nusantara Hybrid POS uses `package:firebase_ai/firebase_ai.dart` and `package:firebase_app_check/firebase_app_check.dart` at runtime to power hybrid on-device + cloud intelligence:
+
+- **App Check Activation (`lib/main.dart`)**:  
+  Immediately after `Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)`, `FirebaseAppCheck.instance.activate(...)` is invoked with `AndroidDebugProvider()` for Android and `ReCaptchaV3Provider` for Web so Firebase AI Logic requests authenticate cleanly during evaluation.
+- **Runtime Hybrid AI Inference (`lib/services/ai_service.dart`)**:
+  - **AI Smart Natural Order Box**: `AiService.parseNaturalOrder(...)` invokes `FirebaseAI.googleAI()` (with on-device Gemini Nano preference / hybrid fallback to Gemini Flash) to parse natural-language or voice-dictated orders (e.g., *"2 palm sugar latte less ice, 1 croissant, cash 100k"*) into structured menu items, quantities, modifiers, and cash tendered.
+  - **AI Business Insights, Procurement & WhatsApp Promo Copywriting**: `AiService.generateBusinessInsight(...)`, `AiService.generateProcurementAdvice(...)`, and `AiService.generateSmartPromo(...)` call `FirebaseAI.googleAI()` to analyze recent sales & margins, suggest high-margin combo bundles, recommend raw-material restocks, and draft persuasive promotional messages.

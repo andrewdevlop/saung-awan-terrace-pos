@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="SAUNG AWAN TERRACE - CAFE • RESTO • VIEW TERAS">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="saung_awan_terrace">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>saung_awan_terrace</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body style="margin:0;background:#11100f;">
+  <style>
+    #saung-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#11100f;color:#e9c46a;font-family:Arial,sans-serif;z-index:9999}
+    #saung-loader img{width:132px;height:132px;object-fit:cover;border-radius:50%;border:2px solid #d6a63a;box-shadow:0 0 28px #d6a63a44}
+    #saung-loader strong{margin-top:16px;letter-spacing:2px;font-size:17px}
+    #saung-loader small{margin-top:6px;letter-spacing:2px;color:#d8c49a}
+  </style>
+  <div id="saung-loader"><img src="assets/assets/images/saung_awan_logo.jpg" alt="Saung Awan Terrace"><strong>SAUNG AWAN TERRACE</strong><small>CAFE • RESTO • VIEW TERAS</small></div>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>\n  <script>window.addEventListener("flutter-first-frame",function(){var e=document.getElementById("saung-loader");if(e)e.remove();});</script>
+</body>
+</html>

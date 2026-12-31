@@ -1,0 +1,23 @@
+SAUNG AWAN TERRACE - Nusantara Hybrid POS customization
+
+Branding:
+- Store name: SAUNG AWAN TERRACE
+- Tagline: CAFE • RESTO • VIEW TERAS
+- Default WhatsApp / store phone: 0851-6116-2662
+- Default cashier PIN: 1234
+- Default owner PIN: 2662
+- PIN and WhatsApp/store phone are editable from Settings.
+
+Brand assets:
+- assets/images/saung_awan_logo.jpg
+- assets/images/mega_mendung_gold.png
+
+The existing POS screens, services, Firestore/offline workflows, QRIS, printer integrations,
+kitchen, queue display, customer QR flow and existing navigation structure are retained.
+PIN login is now the local entry gate. Keep PIN values private and change defaults after deployment.
+
+Build:
+  flutter pub get
+  flutter build web
+
+Deploy the contents of build/web to the existing hosting target.
