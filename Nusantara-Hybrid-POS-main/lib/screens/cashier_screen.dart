@@ -232,7 +232,7 @@ class _CashierScreenState extends State<CashierScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const Text(
-                  '〰 ☁  CAFE • RESTO • VIEW TERAS'
+                  '〰 ☁  CAFE • RESTO • VIEW TERAS',
                   style: TextStyle(
                     fontSize: 9.5,
                     color: const Color(0xFFE6D8BC),
