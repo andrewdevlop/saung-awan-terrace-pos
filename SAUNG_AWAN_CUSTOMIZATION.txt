@@ -1,0 +1,25 @@
+SAUNG AWAN TERRACE - SAUNG AWAN TERRACE POS customization
+
+Branding:
+- Store name: SAUNG AWAN TERRACE
+- Tagline: CAFE • RESTO • VIEW TERAS
+- Store address: Grand Pafesta - Mahastara Terrace LT. 3
+  Jl. Raya Puncak - Gadog No.20 KM.81, Cisarua, Kec. Cisarua, Kabupaten Bogor, Jawa Barat 16750
+- Default WhatsApp / store phone: 0851-6116-2662
+- Default cashier PIN: 1234
+- Default owner PIN: 2662
+- PIN and WhatsApp/store phone are editable from Settings.
+
+Brand assets:
+- assets/images/saung_awan_logo.jpg
+- assets/images/mega_mendung_gold.png
+
+The existing POS screens, services, Firestore/offline workflows, QRIS, printer integrations,
+kitchen, queue display, customer QR flow and existing navigation structure are retained.
+PIN login is now the local entry gate. Keep PIN values private and change defaults after deployment.
+
+Build:
+  flutter pub get
+  flutter build web
+
+Deploy the contents of build/web to the existing hosting target.
