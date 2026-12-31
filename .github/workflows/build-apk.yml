@@ -12,6 +12,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.24.5'
       - run: flutter pub get
         working-directory: Nusantara-Hybrid-POS-main
       - run: flutter build apk --release
