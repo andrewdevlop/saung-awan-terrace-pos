@@ -407,7 +407,27 @@ class ShiftService extends ChangeNotifier {
       debugPrint('[ShiftService] addEmployee persist notice: $e');
     }
   }
+Future<void> updateEmployee(CashierEmployee updated) async {
+  final index = _roster.indexWhere((e) => e.id == updated.id);
+  if (index == -1) return;
+  _roster[index] = updated;
+  notifyListeners();
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(_kRosterKey, jsonEncode(_roster.map((e) => e.toMap()).toList()));
+  if (ConnectivityService().isOnline) {
+    EmailAuthService.tenantCollection('cashiers').doc(updated.id).set(updated.toMap());
+  }
+}
 
+Future<void> deleteEmployee(String id) async {
+  _roster.removeWhere((e) => e.id == id);
+  notifyListeners();
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(_kRosterKey, jsonEncode(_roster.map((e) => e.toMap()).toList()));
+  if (ConnectivityService().isOnline) {
+    await EmailAuthService.tenantCollection('cashiers').doc(id).delete();
+  }
+}
   void _syncRosterToFirestore() {
     if (!ConnectivityService().isOnline) return;
     try {
