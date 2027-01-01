@@ -984,7 +984,44 @@ class _ShiftHandoverModalState extends State<ShiftHandoverModal>
       ],
     );
   }
-
+Future<void> _showEmployeeDialog({CashierEmployee? emp}) async {
+  final nameC = TextEditingController(text: emp?.name ?? '');
+  final roleC = TextEditingController(text: emp?.role ?? 'Cashier');
+  final shiftC = TextEditingController(text: emp?.defaultShiftLabel ?? 'Morning Shift');
+  final startC = TextEditingController(text: emp?.startTime ?? '07:00');
+  final endC = TextEditingController(text: emp?.endTime ?? '15:00');
+  final pinC = TextEditingController(text: emp?.pin ?? '');
+  final saved = await showDialog<bool>(
+    context: context,
+    builder: (_) => AlertDialog(
+      title: Text(emp == null ? 'Tambah Karyawan' : 'Edit Karyawan'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(controller: nameC, decoration: const InputDecoration(labelText: 'Nama')),
+            TextField(controller: roleC, decoration: const InputDecoration(labelText: 'Role')),
+            TextField(controller: shiftC, decoration: const InputDecoration(labelText: 'Label Shift')),
+            TextField(controller: startC, decoration: const InputDecoration(labelText: 'Jam Masuk')),
+            TextField(controller: endC, decoration: const InputDecoration(labelText: 'Jam Pulang')),
+            TextField(controller: pinC, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'PIN')),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+        ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Simpan')),
+      ],
+    ),
+  );
+  if (saved != true) return;
+  if (emp == null) {
+    await _shiftService.addEmployee(CashierEmployee(id: 'emp_${DateTime.now().millisecondsSinceEpoch}', name: nameC.text.trim(), role: roleC.text.trim(), defaultShiftLabel: shiftC.text.trim(), startTime: startC.text.trim(), endTime: endC.text.trim(), pin: pinC.text.trim()));
+  } else {
+    await _shiftService.updateEmployee(CashierEmployee(id: emp.id, name: nameC.text.trim(), role: roleC.text.trim(), defaultShiftLabel: shiftC.text.trim(), startTime: startC.text.trim(), endTime: endC.text.trim(), pin: pinC.text.trim()));
+  }
+  if (mounted) setState(() {});
+}
   // TAB 2 WIDGET: Start Next Shift
   Widget _buildStartNextShiftTab() {
     final roster = _shiftService.roster;
@@ -1002,7 +1039,7 @@ class _ShiftHandoverModalState extends State<ShiftHandoverModal>
           ),
         ),
         const SizedBox(height: 8),
-
+        Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _showEmployeeDialog(), icon: const Icon(Icons.add, size: 18), label: const Text('Tambah Karyawan'))),
         ...roster.map((emp) {
           final isSelected = _selectedIncomingEmployee?.id == emp.id;
           return InkWell(
@@ -1076,7 +1113,8 @@ class _ShiftHandoverModalState extends State<ShiftHandoverModal>
                       ],
                     ),
                   ),
-                  if (isSelected)
+                  IconButton(icon: const Icon(Icons.edit, size: 18), color: AppTheme.royalBlue, tooltip: 'Edit', onPressed: () => _showEmployeeDialog(emp: emp)),
+IconButton(icon: const Icon(Icons.delete_outline, size: 18), color: Colors.red, tooltip: 'Hapus', onPressed: () async { final ok = await showDialog<bool>(context: context, builder: (_) => AlertDialog(title: const Text('Hapus Karyawan'), content: Text('Hapus ${emp.name}?'), actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')), ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Hapus'))])); if (ok == true) { await _shiftService.deleteEmployee(emp.id); if (mounted) setState(() {}); } }), if (isSelected)
                     const Icon(Icons.check_circle_rounded,
                         color: AppTheme.royalBlue, size: 20),
                 ],
